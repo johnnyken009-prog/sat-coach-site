@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAT Skill Coach Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>SAT Skill Coach Pro</h1>
+      <button id="openTeacherBtn" class="secondary">Teacher Dashboard</button>
+    </header>
+
+    <section id="setupCard" class="card">
+      <h2>Start Diagnostic</h2>
+      <label>Student name
+        <input id="studentName" type="text" placeholder="Enter your name" />
+      </label>
+      <label>How many questions?
+        <input id="questionCount" type="number" min="5" max="200" value="30" />
+      </label>
+      <button id="startBtn">Start Test</button>
+
+      <div class="hidden">
+        <select id="modeSelect"><option value="fullsat" selected>fullsat</option></select>
+        <select id="timeBudget"><option value="60" selected>60</option></select>
+        <input id="desmosApiKey" type="text" />
+        <input id="cloudStudentId" type="text" />
+        <input id="supabaseUrl" type="text" />
+        <input id="supabaseKey" type="text" />
+        <button id="calcTestBtn" type="button"></button>
+        <button id="pushCloudBtn" type="button"></button>
+        <button id="pullCloudBtn" type="button"></button>
+        <p id="cloudStatus"></p>
+      </div>
+    </section>
+
+    <div id="flashOverlay" class="flash-overlay"></div>
+    <section id="testCard" class="card hidden">
+      <div class="row between">
+        <h2><span id="moduleTitle">Module</span> — Question <span id="qNum">1</span>/<span id="qTotal">20</span></h2>
+        <div class="row">
+          <span id="moduleTimerText" class="badge">Time: --:--</span>
+          <span id="topicBadge" class="badge">Topic</span>
+        </div>
+      </div>
+      <div class="mascot-wrap">
+        <div id="mascot" class="mascot neutral">🤖</div>
+        <div id="mascotMood" class="muted small">Mascot is focused.</div>
+      </div>
+
+      <p id="questionText"></p>
+      <div id="choices"></div>
+
+      <div id="calcWrap" class="hidden">
+        <div class="row between">
+          <h3>Calculator</h3>
+          <span class="badge">Calculator-allowed question</span>
+        </div>
+        <div id="desmosStatus" class="muted small"></div>
+        <div id="desmosCalc"></div>
+        <div id="fallbackCalc" class="hidden">
+          <div class="row wrap">
+            <input id="calcExpr" type="text" placeholder="Expression: (23+7)/3 or 2^5" />
+            <button id="calcEvalBtn" class="secondary">Evaluate</button>
+          </div>
+          <p id="calcResult" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="row between">
+        <button id="skipBtn" class="secondary">Skip</button>
+        <button id="nextBtn" disabled>Next</button>
+      </div>
+    </section>
+
+    <section id="resultsCard" class="card hidden">
+      <h2>Results + Study Guide</h2>
+      <p id="scoreLine"></p>
+      <p id="estScoreLine" class="muted"></p>
+      <div id="strengths"></div>
+      <div id="weaknesses"></div>
+      <h3>Answer Explanations (missed/skipped)</h3>
+      <div id="explanations"></div>
+      <h3>Your Study Plan</h3>
+      <div id="studyGuide"></div>
+      <div class="row wrap">
+        <button id="weakPracticeBtn">Start Weakness Practice Set</button>
+        <button id="worksheetBtn" class="secondary">Generate Printable Worksheet (PDF)</button>
+        <button id="retakeBtn">Take Another Diagnostic</button>
+      </div>
+      <div id="practiceNote" class="muted small"></div>
+    </section>
+
+    <section id="teacherCard" class="card hidden">
+      <h2>Teacher Dashboard</h2>
+      <label>Teacher access code<input id="teacherCode" type="password" placeholder="Enter code" /></label>
+      <button id="teacherLoginBtn">Open Dashboard</button>
+      <div id="teacherPanel" class="hidden">
+        <div class="row between">
+          <h3>Class Analytics</h3>
+          <div class="row wrap">
+            <button id="exportCsvBtn" class="secondary">Export CSV</button>
+            <button id="clearDataBtn" class="danger">Clear All Local Data</button>
+          </div>
+        </div>
+        <p id="teacherSummary"></p>
+        <div id="teacherWeakTopics"></div>
+        <div id="teacherHeatmap"></div>
+        <div id="teacherRisk"></div>
+        <h4>Students</h4>
+        <div id="studentTable"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
